@@ -1,0 +1,908 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Networking Commands Reference — Windows & Linux</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@400;600;700;800&display=swap');
+
+  :root {
+    --win: #1a6ef5;
+    --win-bg: #e8f0fe;
+    --win-border: #93bbfc;
+    --lin: #16a34a;
+    --lin-bg: #dcfce7;
+    --lin-border: #6ee7a0;
+    --basic: #6366f1;
+    --basic-bg: #ede9fe;
+    --inter: #f59e0b;
+    --inter-bg: #fef3c7;
+    --adv: #ef4444;
+    --adv-bg: #fee2e2;
+    --bg: #0d0f14;
+    --surface: #13151c;
+    --surface2: #1a1d27;
+    --border: #2a2d3e;
+    --text: #e8eaf0;
+    --muted: #7b7f96;
+    --dim: #4a4e6a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  header {
+    padding: 3rem 2rem 2rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  h1 {
+    font-size: 2.4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: #fff;
+  }
+
+  h1 span { color: #4f8ef7; }
+
+  .subtitle {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 0.4rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  .stats {
+    display: flex;
+    gap: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #4f8ef7;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+  }
+
+  .controls {
+    max-width: 1200px;
+    margin: 1.5rem auto;
+    padding: 0 2rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .search-box {
+    flex: 1;
+    min-width: 220px;
+    position: relative;
+  }
+
+  .search-box input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.6rem 1rem 0.6rem 2.4rem;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-box input:focus { border-color: #4f8ef7; }
+
+  .search-box svg {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.4;
+  }
+
+  .filter-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .ftag {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: all 0.15s;
+    letter-spacing: 0.02em;
+    background: var(--surface2);
+    color: var(--muted);
+    border-color: var(--border);
+    user-select: none;
+  }
+
+  .ftag:hover { color: var(--text); border-color: var(--dim); }
+  .ftag.on-all { background: #1e2740; color: #4f8ef7; border-color: var(--win); }
+  .ftag.on-win { background: #0f1e40; color: var(--win); border-color: var(--win); }
+  .ftag.on-lin { background: #0a2015; color: var(--lin); border-color: var(--lin); }
+  .ftag.on-basic { background: #1c1a3a; color: #a5b4fc; border-color: #6366f1; }
+  .ftag.on-inter { background: #2a1f06; color: #fbbf24; border-color: #f59e0b; }
+  .ftag.on-adv { background: #2a0a0a; color: #fca5a5; border-color: #ef4444; }
+
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+  }
+
+  .os-block { margin-bottom: 2.5rem; }
+
+  .os-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-radius: 10px 10px 0 0;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: 1px solid;
+    border-bottom: none;
+  }
+
+  .os-header.win {
+    background: #0a1628;
+    border-color: var(--win);
+    color: #7ab4fc;
+  }
+
+  .os-header.lin {
+    background: #061410;
+    border-color: var(--lin);
+    color: #4ade80;
+  }
+
+  .os-header svg { flex-shrink: 0; }
+
+  .os-body {
+    border: 1px solid;
+    border-radius: 0 0 10px 10px;
+    overflow: hidden;
+  }
+
+  .os-body.win { border-color: var(--win); }
+  .os-body.lin { border-color: var(--lin); }
+
+  .section { border-bottom: 1px solid var(--border); }
+  .section:last-child { border-bottom: none; }
+
+  .section-header {
+    padding: 0.65rem 1.25rem;
+    background: var(--surface);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dim);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  table { width: 100%; border-collapse: collapse; }
+
+  tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.1s;
+  }
+
+  tr:last-child { border-bottom: none; }
+  tr:hover { background: var(--surface2); }
+
+  td { padding: 0.6rem 1.25rem; vertical-align: top; }
+
+  td:first-child {
+    width: 36%;
+    padding-right: 0.5rem;
+  }
+
+  .cmd-cell {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    background: var(--surface2);
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: #c4d4ff;
+    cursor: pointer;
+    white-space: nowrap;
+    border: 1px solid var(--border);
+    transition: border-color 0.15s, color 0.15s;
+    display: inline-block;
+  }
+
+  code:hover { border-color: #4f8ef7; color: #7ab4fc; }
+  code.lin-cmd { color: #86efac; }
+  code.lin-cmd:hover { border-color: var(--lin); color: #4ade80; }
+
+  .desc {
+    font-size: 0.84rem;
+    color: #9ba3c0;
+    line-height: 1.5;
+  }
+
+  .lvl {
+    display: inline-block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .lvl-basic { background: var(--basic-bg); color: var(--basic); }
+  .lvl-inter { background: var(--inter-bg); color: var(--inter); }
+  .lvl-adv { background: var(--adv-bg); color: var(--adv); }
+
+  .copy-toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: #1e2740;
+    border: 1px solid #4f8ef7;
+    color: #7ab4fc;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-family: 'JetBrains Mono', monospace;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: all 0.2s;
+    z-index: 100;
+  }
+
+  .copy-toast.show { opacity: 1; transform: translateY(0); }
+
+  .no-results {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .legend {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 0.75rem;
+    color: var(--muted);
+    padding: 0 2rem;
+    max-width: 1200px;
+    margin: 0 auto 1rem;
+  }
+
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+
+  @media (max-width: 700px) {
+    h1 { font-size: 1.6rem; }
+    td:first-child { width: 100%; }
+    table, tbody, tr, td { display: block; }
+    td { padding: 0.4rem 1rem; }
+    td:first-child { padding-bottom: 0.2rem; }
+  }
+
+  .count-badge {
+    margin-left: auto;
+    font-size: 0.65rem;
+    color: var(--dim);
+    font-weight: 400;
+  }
+
+.theme-toggle,.export-btn{
+position:fixed;top:16px;right:16px;z-index:9999;padding:8px 12px;
+border:1px solid #555;border-radius:8px;background:#222;color:#fff;cursor:pointer;
+}
+.export-btn{right:140px;}
+.fav-btn{cursor:pointer;margin-left:8px;opacity:.7}
+.fav-btn.active{opacity:1}
+
+</style>
+</head>
+<body>
+
+<button class="export-btn" onclick="exportVisible()">Export Results</button>
+<button class="theme-toggle" onclick="toggleTheme()">Theme</button>
+
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>Network<span>CMD</span></h1>
+      <div class="subtitle">Complete networking command reference · Windows &amp; Linux · Basic → Advanced</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-num" id="total-count">—</div><div class="stat-label">Commands</div></div>
+      <div class="stat"><div class="stat-num">2</div><div class="stat-label">Platforms</div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-label">Levels</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="search-box">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="search" placeholder="Search commands, descriptions..." oninput="applyFilters()">
+  </div>
+  <div class="filter-group">
+    <div class="ftag on-all" data-f="all" onclick="setOS(this)">All OS</div>
+    <div class="ftag" data-f="win" onclick="setOS(this)">⊞ Windows</div>
+    <div class="ftag" data-f="lin" onclick="setOS(this)">🐧 Linux</div>
+  </div>
+  <div class="filter-group">
+    <div class="ftag on-basic" data-l="basic" onclick="toggleLevel(this)">Basic</div>
+    <div class="ftag on-inter" data-l="inter" onclick="toggleLevel(this)">Intermediate</div>
+    <div class="ftag on-adv" data-l="adv" onclick="toggleLevel(this)">Advanced</div>
+  </div>
+</div>
+
+<div class="legend">
+  <span>Level:</span>
+  <div class="legend-item"><span class="lvl lvl-basic">Basic</span> everyday essentials</div>
+  <div class="legend-item"><span class="lvl lvl-inter">Inter</span> power-user tools</div>
+  <div class="legend-item"><span class="lvl lvl-adv">Adv</span> deep diagnostics &amp; security</div>
+  <span style="margin-left:auto;font-size:0.75rem;">Click any command to copy</span>
+</div>
+
+<div class="main" id="main"></div>
+<div class="copy-toast" id="toast">✓ Copied!</div>
+
+<script>
+const B='basic', I='inter', A='adv';
+
+const DATA = {
+  windows: [
+    { cat: "Ping & Connectivity", cmds: [
+      { cmd:"ping <host>", desc:"Send 4 ICMP echo requests to test basic connectivity", lvl:B },
+      { cmd:"ping -t <host>", desc:"Ping continuously until manually stopped (Ctrl+C)", lvl:B },
+      { cmd:"ping -n 20 <host>", desc:"Send exactly 20 ping packets to a host", lvl:B },
+      { cmd:"ping -l 1400 <host>", desc:"Ping with 1400-byte payload to test MTU handling", lvl:B },
+      { cmd:"ping -4 <host>", desc:"Force ping over IPv4 only", lvl:B },
+      { cmd:"ping -6 <host>", desc:"Force ping over IPv6 only", lvl:B },
+      { cmd:"ping -i 5 <host>", desc:"Set TTL to 5, useful for detecting near hops", lvl:I },
+      { cmd:"ping -w 3000 <host>", desc:"Set 3000ms timeout per reply before giving up", lvl:I },
+      { cmd:"ping -a <ip>", desc:"Resolve IP to hostname while pinging", lvl:I },
+      { cmd:"ping -f <host>", desc:"Ping with Don't Fragment bit set — finds path MTU", lvl:A },
+      { cmd:"ping -r 4 <host>", desc:"Record up to 4 hops in route — embedded trace", lvl:A },
+    ]},
+    { cat: "IP Configuration (ipconfig)", cmds: [
+      { cmd:"ipconfig", desc:"Show IP, subnet mask, and default gateway for all adapters", lvl:B },
+      { cmd:"ipconfig /all", desc:"Full details: MAC, DHCP server, DNS, lease times", lvl:B },
+      { cmd:"ipconfig /release", desc:"Release current DHCP IP address on all adapters", lvl:B },
+      { cmd:"ipconfig /renew", desc:"Request a new IP address from DHCP server", lvl:B },
+      { cmd:"ipconfig /flushdns", desc:"Clear the local DNS resolver cache", lvl:B },
+      { cmd:"ipconfig /displaydns", desc:"Show all currently cached DNS records", lvl:I },
+      { cmd:"ipconfig /registerdns", desc:"Re-register the computer's hostname in DNS", lvl:I },
+      { cmd:"ipconfig /release6", desc:"Release IPv6 DHCP address", lvl:I },
+      { cmd:"ipconfig /renew6", desc:"Renew IPv6 DHCP address", lvl:I },
+      { cmd:"ipconfig /showclassid <adapter>", desc:"List allowed DHCP class IDs for an adapter", lvl:A },
+      { cmd:"ipconfig /setclassid <adapter> <classid>", desc:"Set a specific DHCP class ID", lvl:A },
+    ]},
+    { cat: "IP Config (PowerShell / netsh)", cmds: [
+      { cmd:"Get-NetIPAddress", desc:"PowerShell: list all IP addresses and adapters", lvl:B },
+      { cmd:"Get-NetAdapter", desc:"List all network adapters with status", lvl:B },
+      { cmd:"netsh interface ip show config", desc:"Show IP config of all interfaces via netsh", lvl:I },
+      { cmd:"netsh interface ip set address \"Ethernet\" static 192.168.1.50 255.255.255.0 192.168.1.1", desc:"Assign a static IP address to an adapter", lvl:I },
+      { cmd:"netsh interface ip set address \"Ethernet\" dhcp", desc:"Switch an adapter back to DHCP mode", lvl:I },
+      { cmd:"New-NetIPAddress -IPAddress 10.0.0.5 -PrefixLength 24 -InterfaceIndex 5", desc:"PowerShell: assign an IP address to adapter index 5", lvl:A },
+      { cmd:"Remove-NetIPAddress -IPAddress 10.0.0.5", desc:"PowerShell: remove a specific IP address", lvl:A },
+      { cmd:"Set-NetIPInterface -InterfaceIndex 5 -Dhcp Enabled", desc:"PowerShell: enable DHCP on a specific interface", lvl:A },
+    ]},
+    { cat: "DNS Lookup", cmds: [
+      { cmd:"nslookup <host>", desc:"Basic DNS lookup — returns A record IP", lvl:B },
+      { cmd:"nslookup -type=MX <domain>", desc:"Query mail exchange (MX) records for a domain", lvl:B },
+      { cmd:"nslookup -type=NS <domain>", desc:"Query nameserver (NS) records", lvl:B },
+      { cmd:"nslookup -type=TXT <domain>", desc:"Query TXT records (SPF, DKIM, verification)", lvl:B },
+      { cmd:"nslookup <host> 8.8.8.8", desc:"Resolve using Google's public DNS server", lvl:B },
+      { cmd:"nslookup -type=AAAA <host>", desc:"Query IPv6 (AAAA) address record", lvl:I },
+      { cmd:"nslookup -type=SOA <domain>", desc:"Query Start of Authority record", lvl:I },
+      { cmd:"nslookup -type=PTR <ip>", desc:"Reverse DNS lookup: IP to hostname", lvl:I },
+      { cmd:"Resolve-DnsName <host>", desc:"PowerShell: rich DNS resolver with all record types", lvl:I },
+      { cmd:"Resolve-DnsName <host> -Type MX -Server 1.1.1.1", desc:"PowerShell: query MX via Cloudflare DNS", lvl:A },
+      { cmd:"Get-DnsClientCache", desc:"PowerShell: view all cached DNS entries", lvl:A },
+      { cmd:"Clear-DnsClientCache", desc:"PowerShell: flush DNS cache", lvl:A },
+    ]},
+    { cat: "Routing & Traceroute", cmds: [
+      { cmd:"tracert <host>", desc:"Trace each hop along the path to a destination", lvl:B },
+      { cmd:"tracert -d <host>", desc:"Traceroute without hostname resolution (faster)", lvl:B },
+      { cmd:"tracert -h 20 <host>", desc:"Limit trace to 20 hops maximum", lvl:B },
+      { cmd:"pathping <host>", desc:"Combines ping and traceroute with packet-loss % per hop", lvl:I },
+      { cmd:"pathping -n <host>", desc:"Pathping without DNS resolution of hop names", lvl:I },
+      { cmd:"route print", desc:"Display the complete IPv4 routing table", lvl:B },
+      { cmd:"route print -6", desc:"Display the IPv6 routing table", lvl:I },
+      { cmd:"route add 10.0.0.0 mask 255.0.0.0 192.168.1.1", desc:"Add a static route for 10.x.x.x via gateway", lvl:I },
+      { cmd:"route delete 10.0.0.0", desc:"Remove the 10.x.x.x static route", lvl:I },
+      { cmd:"route add 10.0.0.0 mask 255.0.0.0 192.168.1.1 metric 5", desc:"Add route with a specific metric priority", lvl:A },
+      { cmd:"route change 10.0.0.0 mask 255.0.0.0 192.168.1.254", desc:"Modify an existing route's gateway", lvl:A },
+      { cmd:"Get-NetRoute", desc:"PowerShell: view routing table", lvl:A },
+      { cmd:"New-NetRoute -DestinationPrefix 10.0.0.0/8 -NextHop 192.168.1.1 -InterfaceIndex 5", desc:"PowerShell: add a route", lvl:A },
+    ]},
+    { cat: "Ports & Connections (netstat)", cmds: [
+      { cmd:"netstat -an", desc:"All active connections and listening ports (numeric)", lvl:B },
+      { cmd:"netstat -b", desc:"Show which executable owns each connection", lvl:B },
+      { cmd:"netstat -o", desc:"Show PID for each connection", lvl:B },
+      { cmd:"netstat -s", desc:"Per-protocol statistics: TCP, UDP, IP, ICMP", lvl:I },
+      { cmd:"netstat -rn", desc:"Display routing table via netstat", lvl:I },
+      { cmd:"netstat -e", desc:"Ethernet statistics: bytes sent/received", lvl:I },
+      { cmd:"netstat -p TCP", desc:"Show only TCP connections", lvl:I },
+      { cmd:"netstat -an | findstr :443", desc:"Filter for connections on port 443 (HTTPS)", lvl:I },
+      { cmd:"netstat -ano | findstr ESTABLISHED", desc:"List only established connections", lvl:I },
+      { cmd:"Test-NetConnection <host> -Port 443", desc:"PowerShell: test TCP port reachability cleanly", lvl:I },
+      { cmd:"Test-NetConnection <host> -Port 22 -InformationLevel Detailed", desc:"Detailed port test with RTT and trace info", lvl:A },
+      { cmd:"Get-NetTCPConnection -State Listen", desc:"PowerShell: list all listening TCP ports", lvl:A },
+      { cmd:"Get-NetUDPEndpoint", desc:"PowerShell: show all UDP listeners", lvl:A },
+    ]},
+    { cat: "ARP & MAC", cmds: [
+      { cmd:"arp -a", desc:"Display ARP cache — IP to MAC address mappings", lvl:B },
+      { cmd:"arp -a <ip>", desc:"Show ARP entry for a specific IP", lvl:B },
+      { cmd:"arp -d *", desc:"Delete/flush all ARP cache entries", lvl:I },
+      { cmd:"arp -d <ip>", desc:"Delete a single ARP entry by IP", lvl:I },
+      { cmd:"arp -s <ip> <mac>", desc:"Add a permanent static ARP entry", lvl:I },
+      { cmd:"getmac", desc:"List MAC addresses for all network adapters", lvl:B },
+      { cmd:"getmac /v", desc:"Verbose: MAC with connection name and transport", lvl:B },
+      { cmd:"getmac /s <host>", desc:"Get MAC addresses of a remote computer", lvl:I },
+      { cmd:"Get-NetNeighbor", desc:"PowerShell: view ARP/NDP neighbor table", lvl:A },
+      { cmd:"Remove-NetNeighbor -IPAddress <ip>", desc:"PowerShell: remove a specific ARP entry", lvl:A },
+    ]},
+    { cat: "Firewall (Windows Defender)", cmds: [
+      { cmd:"netsh advfirewall show allprofiles", desc:"Show firewall enabled/disabled for all profiles", lvl:B },
+      { cmd:"netsh advfirewall set allprofiles state on", desc:"Enable Windows Firewall on all profiles", lvl:B },
+      { cmd:"netsh advfirewall set allprofiles state off", desc:"Disable Windows Firewall (use with caution)", lvl:B },
+      { cmd:"netsh advfirewall firewall show rule name=all", desc:"List all firewall rules verbosely", lvl:I },
+      { cmd:"netsh advfirewall firewall add rule name=\"HTTP\" protocol=TCP dir=in localport=80 action=allow", desc:"Allow inbound TCP port 80 (HTTP)", lvl:I },
+      { cmd:"netsh advfirewall firewall add rule name=\"BlockTelnet\" protocol=TCP dir=in localport=23 action=block", desc:"Block inbound port 23 (Telnet)", lvl:I },
+      { cmd:"netsh advfirewall firewall delete rule name=\"HTTP\"", desc:"Remove a firewall rule by name", lvl:I },
+      { cmd:"Get-NetFirewallRule | Where-Object Enabled -eq True", desc:"PowerShell: list all enabled firewall rules", lvl:A },
+      { cmd:"New-NetFirewallRule -DisplayName \"Allow8080\" -Direction Inbound -Protocol TCP -LocalPort 8080 -Action Allow", desc:"PowerShell: add a firewall rule", lvl:A },
+      { cmd:"Set-NetFirewallProfile -All -DefaultInboundAction Block", desc:"PowerShell: block all inbound by default", lvl:A },
+    ]},
+    { cat: "Network Shares & SMB", cmds: [
+      { cmd:"net share", desc:"List all shares hosted on this machine", lvl:B },
+      { cmd:"net use", desc:"Show mapped network drives", lvl:B },
+      { cmd:"net use Z: \\\\server\\share", desc:"Map a network share to drive letter Z:", lvl:B },
+      { cmd:"net use Z: /delete", desc:"Disconnect drive Z: mapping", lvl:B },
+      { cmd:"net view \\\\<host>", desc:"List shares available on a remote machine", lvl:I },
+      { cmd:"net share myshare=C:\\Shared /grant:Everyone,READ", desc:"Create a share with read-only access", lvl:I },
+      { cmd:"net share myshare /delete", desc:"Remove a network share", lvl:I },
+      { cmd:"Get-SmbShare", desc:"PowerShell: list all SMB shares", lvl:A },
+      { cmd:"New-SmbShare -Name \"Data\" -Path \"C:\\Data\" -FullAccess \"Admins\"", desc:"PowerShell: create a new SMB share", lvl:A },
+      { cmd:"Get-SmbConnection", desc:"PowerShell: show active SMB connections", lvl:A },
+      { cmd:"Get-SmbOpenFile", desc:"PowerShell: list files currently open over SMB", lvl:A },
+    ]},
+    { cat: "Wi-Fi (WLAN)", cmds: [
+      { cmd:"netsh wlan show profiles", desc:"List all saved Wi-Fi network profiles", lvl:B },
+      { cmd:"netsh wlan show interfaces", desc:"Show current Wi-Fi adapter state, SSID, signal", lvl:B },
+      { cmd:"netsh wlan show profile name=\"MySSID\" key=clear", desc:"Display saved Wi-Fi password in plaintext", lvl:B },
+      { cmd:"netsh wlan connect name=\"MySSID\"", desc:"Connect to a saved Wi-Fi network", lvl:I },
+      { cmd:"netsh wlan disconnect", desc:"Disconnect from current Wi-Fi network", lvl:I },
+      { cmd:"netsh wlan show networks mode=Bssid", desc:"Scan and list nearby Wi-Fi networks with BSSID", lvl:I },
+      { cmd:"netsh wlan delete profile name=\"OldSSID\"", desc:"Remove a saved Wi-Fi profile", lvl:I },
+      { cmd:"netsh wlan export profile name=\"MySSID\" folder=C:\\", desc:"Export Wi-Fi profile to XML file", lvl:A },
+      { cmd:"netsh wlan add profile filename=\"profile.xml\"", desc:"Import a Wi-Fi profile from XML", lvl:A },
+      { cmd:"netsh wlan set hostednetwork mode=allow ssid=MyAP key=password123", desc:"Set up a Wi-Fi hotspot (hosted network)", lvl:A },
+      { cmd:"netsh wlan start hostednetwork", desc:"Start the Wi-Fi hosted network/hotspot", lvl:A },
+    ]},
+    { cat: "Diagnostics & System", cmds: [
+      { cmd:"hostname", desc:"Print the computer's hostname", lvl:B },
+      { cmd:"systeminfo", desc:"Full system info including network adapters", lvl:B },
+      { cmd:"net statistics workstation", desc:"Network bytes/packets sent/received since boot", lvl:I },
+      { cmd:"nbtstat -A <ip>", desc:"Show NetBIOS name table of a remote computer by IP", lvl:I },
+      { cmd:"nbtstat -n", desc:"List local NetBIOS names registered", lvl:I },
+      { cmd:"nbtstat -c", desc:"View NetBIOS name cache", lvl:I },
+      { cmd:"netsh interface show interface", desc:"List all interfaces with state (enabled/disabled)", lvl:I },
+      { cmd:"netsh interface set interface \"Ethernet\" admin=disabled", desc:"Disable a network interface", lvl:A },
+      { cmd:"netsh interface set interface \"Ethernet\" admin=enabled", desc:"Enable a network interface", lvl:A },
+      { cmd:"Get-NetAdapterStatistics", desc:"PowerShell: per-adapter bytes and packets sent/recv", lvl:A },
+      { cmd:"Get-WmiObject Win32_NetworkAdapterConfiguration | Where-Object IPEnabled", desc:"WMI: get config for all IP-enabled adapters", lvl:A },
+      { cmd:"telnet <host> <port>", desc:"Test raw TCP connectivity to a port (if telnet enabled)", lvl:I },
+      { cmd:"Test-Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\"", desc:"PowerShell: verify TCP/IP registry key exists", lvl:A },
+    ]},
+    { cat: "HTTP & Remote (PowerShell)", cmds: [
+      { cmd:"Invoke-WebRequest https://example.com", desc:"Fetch HTTP response content and headers", lvl:I },
+      { cmd:"Invoke-WebRequest -Uri https://api.site.com -Method POST -Body $body", desc:"Send a POST request with a body payload", lvl:I },
+      { cmd:"(Invoke-WebRequest https://example.com).StatusCode", desc:"Get just the HTTP status code", lvl:I },
+      { cmd:"Invoke-RestMethod https://api.site.com/data", desc:"Call a REST API and auto-parse JSON response", lvl:A },
+      { cmd:"Enter-PSSession -ComputerName <host>", desc:"Open an interactive remote PowerShell session", lvl:A },
+      { cmd:"Invoke-Command -ComputerName <host> -ScriptBlock { ipconfig }", desc:"Run a command on a remote machine", lvl:A },
+      { cmd:"Start-BitsTransfer -Source https://url/file -Destination C:\\file", desc:"Download a file in the background via BITS", lvl:A },
+    ]},
+    { cat: "Packet Capture & Analysis", cmds: [
+      { cmd:"netsh trace start capture=yes", desc:"Start a built-in network packet capture", lvl:A },
+      { cmd:"netsh trace stop", desc:"Stop the capture and save to ETL file", lvl:A },
+      { cmd:"Get-NetEventSession", desc:"PowerShell: list network event capture sessions", lvl:A },
+      { cmd:"New-NetEventSession -Name \"Cap\" -LocalFilePath C:\\cap.etl", desc:"PowerShell: create a packet capture session", lvl:A },
+      { cmd:"Add-NetEventPacketCaptureProvider -SessionName \"Cap\"", desc:"Attach packet capture provider to session", lvl:A },
+      { cmd:"Start-NetEventSession -Name \"Cap\"", desc:"Start the configured capture session", lvl:A },
+      { cmd:"Stop-NetEventSession -Name \"Cap\"", desc:"Stop and finalize the capture", lvl:A },
+    ]},
+  ],
+  linux: [
+    { cat: "Ping & Connectivity", cmds: [
+      { cmd:"ping <host>", desc:"Send continuous ICMP echo requests (Ctrl+C to stop)", lvl:B },
+      { cmd:"ping -c 5 <host>", desc:"Send exactly 5 pings then stop and show stats", lvl:B },
+      { cmd:"ping -i 0.2 <host>", desc:"Ping with 0.2s interval between packets (fast ping)", lvl:B },
+      { cmd:"ping -s 1400 <host>", desc:"Ping with 1400-byte payload to test MTU", lvl:B },
+      { cmd:"ping -W 2 <host>", desc:"Set reply timeout to 2 seconds", lvl:B },
+      { cmd:"ping6 <host>", desc:"Ping over IPv6", lvl:B },
+      { cmd:"ping -4 <host>", desc:"Force ping to use IPv4", lvl:B },
+      { cmd:"ping -b 192.168.1.255", desc:"Broadcast ping to reach all hosts on subnet", lvl:I },
+      { cmd:"ping -f <host>", desc:"Flood ping — sends as fast as possible (root only)", lvl:I },
+      { cmd:"ping -M do -s 1472 <host>", desc:"Ping with DF bit set — MTU path discovery", lvl:A },
+      { cmd:"fping -a -g 192.168.1.0/24", desc:"Sweep a whole subnet; print only alive hosts", lvl:A },
+      { cmd:"hping3 -S -p 80 <host>", desc:"Craft SYN packets to port 80 (port-level ping)", lvl:A },
+    ]},
+    { cat: "IP Configuration (ip / ifconfig)", cmds: [
+      { cmd:"ip addr", desc:"Show all interfaces with IP addresses (modern)", lvl:B },
+      { cmd:"ip addr show eth0", desc:"Show configuration for a specific interface", lvl:B },
+      { cmd:"ip link", desc:"Show link-layer state of all interfaces", lvl:B },
+      { cmd:"ip link set eth0 up", desc:"Bring interface eth0 up", lvl:B },
+      { cmd:"ip link set eth0 down", desc:"Shut down interface eth0", lvl:B },
+      { cmd:"ip addr add 192.168.1.50/24 dev eth0", desc:"Assign an IP address to eth0", lvl:I },
+      { cmd:"ip addr del 192.168.1.50/24 dev eth0", desc:"Remove an IP address from eth0", lvl:I },
+      { cmd:"ip link set eth0 mtu 9000", desc:"Set jumbo frame MTU of 9000 bytes on eth0", lvl:I },
+      { cmd:"ifconfig", desc:"Show interface config — legacy (requires net-tools)", lvl:B },
+      { cmd:"ifconfig eth0 up", desc:"Bring interface up (legacy)", lvl:B },
+      { cmd:"ifconfig eth0 192.168.1.50 netmask 255.255.255.0", desc:"Assign static IP using ifconfig (legacy)", lvl:I },
+      { cmd:"dhclient eth0", desc:"Request a DHCP lease on eth0", lvl:B },
+      { cmd:"dhclient -r eth0", desc:"Release current DHCP lease on eth0", lvl:I },
+      { cmd:"ip link set eth0 address 02:11:22:33:44:55", desc:"Change the MAC address of eth0 (root)", lvl:A },
+      { cmd:"ip netns add mynamespace", desc:"Create a network namespace for isolation", lvl:A },
+      { cmd:"ip netns exec mynamespace ip addr", desc:"Run a command inside a network namespace", lvl:A },
+    ]},
+    { cat: "DNS Lookup", cmds: [
+      { cmd:"dig <host>", desc:"Full DNS query with authority and extra sections", lvl:B },
+      { cmd:"dig <host> MX", desc:"Query mail exchange records for a domain", lvl:B },
+      { cmd:"dig <host> NS", desc:"Query nameserver records", lvl:B },
+      { cmd:"dig <host> TXT", desc:"Query TXT records (SPF, DKIM, etc.)", lvl:B },
+      { cmd:"dig +short <host>", desc:"Short output — just the resolved IP", lvl:B },
+      { cmd:"dig @8.8.8.8 <host>", desc:"Resolve using Google's public DNS server", lvl:B },
+      { cmd:"dig @1.1.1.1 <host>", desc:"Resolve using Cloudflare DNS", lvl:B },
+      { cmd:"dig -x <ip>", desc:"Reverse DNS lookup: IP to hostname", lvl:B },
+      { cmd:"dig <host> AAAA", desc:"Query IPv6 address (AAAA) record", lvl:I },
+      { cmd:"dig <host> SOA", desc:"Query Start of Authority record", lvl:I },
+      { cmd:"dig +trace <host>", desc:"Trace full delegation chain from root to answer", lvl:I },
+      { cmd:"dig +dnssec <host>", desc:"Query with DNSSEC validation data", lvl:A },
+      { cmd:"nslookup <host>", desc:"Simple DNS lookup (interactive or single-shot)", lvl:B },
+      { cmd:"host <host>", desc:"Quick clean DNS lookup", lvl:B },
+      { cmd:"resolvectl query <host>", desc:"Resolve via systemd-resolved with status info", lvl:I },
+      { cmd:"resolvectl status", desc:"Show systemd-resolved resolver configuration", lvl:I },
+      { cmd:"cat /etc/resolv.conf", desc:"View configured DNS servers for the system", lvl:B },
+    ]},
+    { cat: "Routing & Traceroute", cmds: [
+      { cmd:"traceroute <host>", desc:"Trace each hop on the path to a destination", lvl:B },
+      { cmd:"traceroute -n <host>", desc:"Traceroute without resolving hop hostnames (fast)", lvl:B },
+      { cmd:"traceroute -T -p 443 <host>", desc:"TCP traceroute on port 443 (bypasses ICMP blocks)", lvl:I },
+      { cmd:"mtr <host>", desc:"Live combined traceroute + ping (real-time per-hop stats)", lvl:I },
+      { cmd:"mtr --report <host>", desc:"Run mtr for 10 cycles then print a report", lvl:I },
+      { cmd:"ip route", desc:"Show the kernel routing table (modern)", lvl:B },
+      { cmd:"ip route show table all", desc:"Show routes across all routing tables", lvl:I },
+      { cmd:"ip route add 10.0.0.0/8 via 192.168.1.1", desc:"Add a static route to 10.x.x.x subnet", lvl:I },
+      { cmd:"ip route del 10.0.0.0/8", desc:"Remove a static route", lvl:I },
+      { cmd:"ip route add default via 192.168.1.1", desc:"Set or change the default gateway", lvl:I },
+      { cmd:"ip route get 8.8.8.8", desc:"Show which interface and route would reach 8.8.8.8", lvl:I },
+      { cmd:"route -n", desc:"Show routing table numerically (legacy)", lvl:B },
+      { cmd:"ip rule show", desc:"Show policy routing rules", lvl:A },
+      { cmd:"ip rule add from 10.0.0.0/8 table 100", desc:"Add a policy rule to use table 100 for source subnet", lvl:A },
+    ]},
+    { cat: "Ports & Connections (ss / netstat)", cmds: [
+      { cmd:"ss -tulnp", desc:"Show all listening TCP/UDP ports with process names", lvl:B },
+      { cmd:"ss -antp", desc:"All TCP connections with PIDs and process names", lvl:B },
+      { cmd:"ss -s", desc:"Socket summary: counts by state and type", lvl:B },
+      { cmd:"ss -o state established", desc:"Show only established connections", lvl:I },
+      { cmd:"ss 'dport = :443'", desc:"Filter for connections to port 443", lvl:I },
+      { cmd:"ss -tp | grep <pid>", desc:"Find all sockets belonging to a specific process", lvl:I },
+      { cmd:"netstat -tulnp", desc:"Listening ports with process names (legacy net-tools)", lvl:B },
+      { cmd:"netstat -s", desc:"Per-protocol statistics: TCP, UDP, ICMP", lvl:I },
+      { cmd:"lsof -i :8080", desc:"List processes using port 8080", lvl:I },
+      { cmd:"lsof -i TCP -n -P", desc:"All TCP connections with numeric addresses", lvl:I },
+      { cmd:"nc -zv <host> 443", desc:"Test if TCP port 443 is open (netcat)", lvl:I },
+      { cmd:"nc -zvu <host> 53", desc:"Test if UDP port 53 (DNS) is reachable", lvl:I },
+      { cmd:"nc -l 9999", desc:"Listen on port 9999 for incoming connections", lvl:I },
+      { cmd:"cat /dev/tcp/<host>/<port>", desc:"Bash built-in TCP connection test (no tools needed)", lvl:A },
+    ]},
+    { cat: "ARP & Neighbors", cmds: [
+      { cmd:"arp -a", desc:"Display ARP cache (IP ↔ MAC mappings)", lvl:B },
+      { cmd:"ip neigh", desc:"Show ARP/NDP neighbor table (modern)", lvl:B },
+      { cmd:"ip neigh show dev eth0", desc:"Neighbor table for eth0 only", lvl:I },
+      { cmd:"ip neigh flush all", desc:"Flush the entire ARP cache", lvl:I },
+      { cmd:"ip neigh add 192.168.1.100 lladdr 11:22:33:44:55:66 dev eth0 nud permanent", desc:"Add a permanent static ARP entry", lvl:I },
+      { cmd:"ip neigh del 192.168.1.100 dev eth0", desc:"Delete a specific ARP entry", lvl:I },
+      { cmd:"arping -I eth0 192.168.1.1", desc:"Layer 2 ARP ping to detect live hosts on LAN", lvl:I },
+      { cmd:"arping -D -I eth0 192.168.1.50", desc:"Duplicate IP detection using ARP", lvl:A },
+      { cmd:"arp-scan -l", desc:"Scan the local network for all live hosts via ARP", lvl:A },
+    ]},
+    { cat: "Firewall (iptables / nftables / ufw)", cmds: [
+      { cmd:"ufw status verbose", desc:"Show UFW firewall status, rules, and logging", lvl:B },
+      { cmd:"ufw enable", desc:"Activate UFW firewall with current rules", lvl:B },
+      { cmd:"ufw disable", desc:"Deactivate UFW firewall", lvl:B },
+      { cmd:"ufw allow 22/tcp", desc:"Allow inbound SSH (port 22) through UFW", lvl:B },
+      { cmd:"ufw deny 23", desc:"Block port 23 (Telnet)", lvl:B },
+      { cmd:"ufw allow from 192.168.1.0/24", desc:"Allow all traffic from a trusted subnet", lvl:I },
+      { cmd:"ufw delete allow 22/tcp", desc:"Remove the rule allowing SSH", lvl:I },
+      { cmd:"iptables -L -n -v", desc:"List all iptables rules verbosely with packet counts", lvl:I },
+      { cmd:"iptables -A INPUT -p tcp --dport 80 -j ACCEPT", desc:"Accept inbound HTTP traffic", lvl:I },
+      { cmd:"iptables -A INPUT -p tcp --dport 22 -j DROP", desc:"Drop inbound SSH packets", lvl:I },
+      { cmd:"iptables -P INPUT DROP", desc:"Set default policy to drop all inbound traffic", lvl:A },
+      { cmd:"iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE", desc:"Enable NAT masquerading for internet sharing", lvl:A },
+      { cmd:"iptables -A FORWARD -i eth1 -o eth0 -j ACCEPT", desc:"Allow packet forwarding between interfaces", lvl:A },
+      { cmd:"iptables-save > /etc/iptables/rules.v4", desc:"Persist iptables rules to a file", lvl:A },
+      { cmd:"nft list ruleset", desc:"Display all nftables rules", lvl:A },
+      { cmd:"nft add rule inet filter input tcp dport 443 accept", desc:"Add an nftables rule to allow HTTPS", lvl:A },
+    ]},
+    { cat: "Interface Statistics & Monitoring", cmds: [
+      { cmd:"ip -s link", desc:"Per-interface RX/TX byte and packet counts", lvl:B },
+      { cmd:"cat /proc/net/dev", desc:"Raw kernel network statistics for all interfaces", lvl:B },
+      { cmd:"ifstat", desc:"Live per-interface bandwidth (install ifstat first)", lvl:I },
+      { cmd:"nethogs", desc:"Live bandwidth usage broken down by process", lvl:I },
+      { cmd:"iftop -i eth0", desc:"Live per-connection bandwidth monitor on eth0", lvl:I },
+      { cmd:"nload eth0", desc:"Live bandwidth graph for eth0 (in/out)", lvl:I },
+      { cmd:"vnstat -i eth0", desc:"Historical daily/monthly traffic stats for eth0", lvl:I },
+      { cmd:"vnstat -h", desc:"Show traffic stats per hour", lvl:I },
+      { cmd:"bmon", desc:"Terminal-based bandwidth monitor with graphs", lvl:A },
+      { cmd:"nicstat -i eth0 1", desc:"Per-NIC throughput and saturation (1s interval)", lvl:A },
+      { cmd:"ethtool eth0", desc:"Show physical link speed, duplex, and auto-neg state", lvl:I },
+      { cmd:"ethtool -S eth0", desc:"Detailed NIC hardware counters and error stats", lvl:A },
+      { cmd:"ethtool -g eth0", desc:"Show RX/TX ring buffer sizes for eth0", lvl:A },
+    ]},
+    { cat: "SSH & Remote Access", cmds: [
+      { cmd:"ssh user@host", desc:"Open an SSH session to a remote host", lvl:B },
+      { cmd:"ssh -p 2222 user@host", desc:"SSH to a host on a non-standard port", lvl:B },
+      { cmd:"ssh -i ~/.ssh/key.pem user@host", desc:"SSH using a specific private key file", lvl:B },
+      { cmd:"ssh -v user@host", desc:"Verbose SSH — shows handshake and auth steps", lvl:I },
+      { cmd:"ssh -L 8080:localhost:80 user@host", desc:"Local port forward: localhost:8080 → remote:80", lvl:I },
+      { cmd:"ssh -R 9090:localhost:3000 user@host", desc:"Remote port forward: remote:9090 → local:3000", lvl:I },
+      { cmd:"ssh -D 1080 user@host", desc:"Dynamic SOCKS5 proxy via SSH", lvl:I },
+      { cmd:"ssh -N -f -L 5432:db.internal:5432 user@bastion", desc:"Background tunnel to reach internal DB via bastion", lvl:A },
+      { cmd:"scp file.txt user@host:/remote/path/", desc:"Securely copy a file to a remote host", lvl:B },
+      { cmd:"scp -r /local/dir user@host:/remote/", desc:"Recursively copy a directory to remote host", lvl:B },
+      { cmd:"rsync -avz /src/ user@host:/dst/", desc:"Sync files to remote with compression and progress", lvl:I },
+      { cmd:"rsync -avz --delete /src/ user@host:/dst/", desc:"Sync and delete files removed from source", lvl:I },
+      { cmd:"ssh-keygen -t ed25519 -C \"my-key\"", desc:"Generate an Ed25519 SSH key pair", lvl:I },
+      { cmd:"ssh-copy-id user@host", desc:"Install local public key on remote host", lvl:I },
+    ]},
+    { cat: "HTTP & Data Transfer", cmds: [
+      { cmd:"curl https://example.com", desc:"Fetch a URL and print the response body", lvl:B },
+      { cmd:"curl -I https://example.com", desc:"Fetch HTTP response headers only", lvl:B },
+      { cmd:"curl -o file.zip https://example.com/file.zip", desc:"Download a file and save it to disk", lvl:B },
+      { cmd:"curl -u user:pass https://api.site.com/data", desc:"HTTP request with basic authentication", lvl:I },
+      { cmd:"curl -X POST -H 'Content-Type: application/json' -d '{\"k\":\"v\"}' https://api.site.com", desc:"Send a JSON POST request", lvl:I },
+      { cmd:"curl -L https://example.com", desc:"Follow HTTP redirects automatically", lvl:I },
+      { cmd:"curl -x http://proxy:3128 https://example.com", desc:"Route the request through an HTTP proxy", lvl:I },
+      { cmd:"curl --resolve example.com:443:1.2.3.4 https://example.com", desc:"Resolve a hostname to a specific IP for testing", lvl:A },
+      { cmd:"curl -w '%{http_code}' -o /dev/null -s https://example.com", desc:"Print only the HTTP status code", lvl:A },
+      { cmd:"curl --cert client.crt --key client.key https://api.site.com", desc:"Mutual TLS request with client certificate", lvl:A },
+      { cmd:"wget https://example.com/file.tar.gz", desc:"Download a file using wget", lvl:B },
+      { cmd:"wget -r -np https://example.com/docs/", desc:"Recursively download a website directory", lvl:I },
+      { cmd:"wget -c https://example.com/bigfile.iso", desc:"Resume an interrupted download", lvl:I },
+    ]},
+    { cat: "Packet Capture & Analysis", cmds: [
+      { cmd:"tcpdump -i eth0", desc:"Capture all packets on eth0 and print to terminal", lvl:I },
+      { cmd:"tcpdump -i eth0 port 80", desc:"Capture only HTTP traffic on eth0", lvl:I },
+      { cmd:"tcpdump -i eth0 host 8.8.8.8", desc:"Capture traffic to/from a specific host", lvl:I },
+      { cmd:"tcpdump -i eth0 -w capture.pcap", desc:"Write packet capture to a .pcap file for Wireshark", lvl:I },
+      { cmd:"tcpdump -r capture.pcap", desc:"Read and display a previously captured .pcap file", lvl:I },
+      { cmd:"tcpdump -i eth0 tcp and port 443 -A", desc:"Show HTTPS packet content in ASCII", lvl:A },
+      { cmd:"tcpdump -i eth0 'tcp[tcpflags] & tcp-syn != 0'", desc:"Capture only TCP SYN packets (connection starts)", lvl:A },
+      { cmd:"tshark -i eth0 -Y 'http.request'", desc:"Wireshark CLI: filter for HTTP requests live", lvl:A },
+      { cmd:"tshark -r file.pcap -T fields -e ip.src -e ip.dst", desc:"Extract source and destination IPs from pcap", lvl:A },
+      { cmd:"nmap -sS 192.168.1.0/24", desc:"SYN scan entire subnet (root required)", lvl:A },
+      { cmd:"nmap -sV -O <host>", desc:"Detect service versions and OS fingerprint", lvl:A },
+      { cmd:"nmap -A -T4 <host>", desc:"Aggressive scan: OS, version, scripts, traceroute", lvl:A },
+      { cmd:"nmap --script vuln <host>", desc:"Run vulnerability detection scripts against a host", lvl:A },
+    ]},
+    { cat: "Wi-Fi (Wireless)", cmds: [
+      { cmd:"iwconfig wlan0", desc:"Show wireless interface: SSID, channel, signal (legacy)", lvl:B },
+      { cmd:"iw dev", desc:"Show wireless interfaces and their modes (modern)", lvl:B },
+      { cmd:"iw wlan0 scan", desc:"Scan for nearby Wi-Fi networks (root required)", lvl:I },
+      { cmd:"nmcli device wifi list", desc:"List nearby Wi-Fi networks via NetworkManager", lvl:I },
+      { cmd:"nmcli device wifi connect \"SSID\" password \"pass\"", desc:"Connect to a Wi-Fi network via NetworkManager", lvl:I },
+      { cmd:"nmcli connection show", desc:"List all saved network connections", lvl:I },
+      { cmd:"nmcli connection delete \"MySSID\"", desc:"Remove a saved connection profile", lvl:I },
+      { cmd:"iw wlan0 set monitor none", desc:"Set wlan0 to monitor mode for packet capture", lvl:A },
+      { cmd:"airmon-ng start wlan0", desc:"Enable monitor mode for wireless auditing (aircrack)", lvl:A },
+      { cmd:"airodump-ng wlan0mon", desc:"Capture Wi-Fi frames to analyze nearby networks", lvl:A },
+      { cmd:"iwlist wlan0 scanning", desc:"Full scan with channel, encryption, and BSSID info", lvl:I },
+    ]},
+    { cat: "Misc & Advanced Diagnostics", cmds: [
+      { cmd:"hostname -I", desc:"Print all IP addresses assigned to this machine", lvl:B },
+      { cmd:"ss -i", desc:"Show detailed socket internal info (congestion, RTT)", lvl:A },
+      { cmd:"ip tcp_metrics show", desc:"Display cached TCP metrics per destination", lvl:A },
+      { cmd:"sysctl net.ipv4.ip_forward", desc:"Check if IP forwarding (routing) is enabled", lvl:I },
+      { cmd:"sysctl -w net.ipv4.ip_forward=1", desc:"Enable IP forwarding (packet routing) at runtime", lvl:A },
+      { cmd:"echo 1 > /proc/sys/net/ipv4/ip_forward", desc:"Enable IP forwarding directly via /proc", lvl:A },
+      { cmd:"strace -e network curl https://example.com", desc:"Trace all network syscalls made by curl", lvl:A },
+      { cmd:"conntrack -L", desc:"List all connection tracking table entries (NAT/FW)", lvl:A },
+      { cmd:"conntrack -D -p tcp --dport 80", desc:"Delete connection tracking entries for HTTP", lvl:A },
+      { cmd:"openssl s_client -connect example.com:443", desc:"Inspect TLS certificate and handshake manually", lvl:A },
+      { cmd:"openssl s_client -connect example.com:443 -showcerts", desc:"Show full TLS certificate chain", lvl:A },
+      { cmd:"ss --bpf 'sport == 8080'", desc:"Filter sockets using Berkeley Packet Filter (BPF)", lvl:A },
+      { cmd:"perf stat -e 'net:*' -p <pid>", desc:"Count network-related kernel events for a process", lvl:A },
+    ]},
+  ]
+};
+
+let osFilter = 'all';
+let levelFilters = new Set(['basic','inter','adv']);
+let searchQ = '';
+
+function setOS(el) {
+  document.querySelectorAll('.ftag[data-f]').forEach(e => {
+    e.className = 'ftag';
+  });
+  osFilter = el.dataset.f;
+  if (osFilter === 'all') el.classList.add('on-all');
+  else if (osFilter === 'win') el.classList.add('on-win');
+  else el.classList.add('on-lin');
+  applyFilters();
+}
+
+function toggleLevel(el) {
+  const l = el.dataset.l;
+  if (levelFilters.has(l)) {
+    if (levelFilters.size === 1) return;
+    levelFilters.delete(l);
+    el.className = 'ftag';
+  } else {
+    levelFilters.add(l);
+    el.classList.add('on-' + l);
+  }
+  applyFilters();
+}
+
+function applyFilters() {
+  searchQ = document.getElementById('search').value.toLowerCase();
+  renderMain();
+}
+
+function renderMain() {
+  const main = document.getElementById('main');
+  const platforms = osFilter === 'all' ? ['windows','linux'] : [osFilter === 'win' ? 'windows' : 'linux'];
+  let totalVisible = 0;
+  let html = '';
+
+  for (const os of platforms) {
+    const isWin = os === 'windows';
+    const cls = isWin ? 'win' : 'lin';
+    const icon = isWin
+      ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.557L10.326 4.5v7.14H3V5.557zM11.326 4.356L21 3v8.64h-9.674V4.356zM3 12.36h7.326V19.5L3 18.443V12.36zM11.326 12.36H21v8.64l-9.674-1.356V12.36z"/></svg>'
+      : '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 2c1.39 0 2.712.36 3.862 1H8.138A7.964 7.964 0 0112 4zM5.293 8h13.414a8.003 8.003 0 011.13 3H4.163A8.003 8.003 0 015.293 8zm-.13 5h13.674a8.003 8.003 0 01-1.13 3H6.293a8.003 8.003 0 01-1.13-3zM8.138 19h7.724A7.964 7.964 0 0112 20a7.964 7.964 0 01-3.862-1z"/></svg>';
+
+    let sectionsHtml = '';
+    let hasAny = false;
+
+    for (const section of DATA[os]) {
+      const filtered = section.cmds.filter(r => {
+        const lvlKey = r.lvl === B ? 'basic' : r.lvl === I ? 'inter' : 'adv';
+        if (!levelFilters.has(lvlKey)) return false;
+        if (!searchQ) return true;
+        return r.cmd.toLowerCase().includes(searchQ) || r.desc.toLowerCase().includes(searchQ);
+      });
+      if (!filtered.length) continue;
+      hasAny = true;
+      totalVisible += filtered.length;
+
+      const rows = filtered.map(r => {
+        const lvlKey = r.lvl === B ? 'basic' : r.lvl === I ? 'inter' : 'adv';
+        const lvlLabel = r.lvl === B ? 'Basic' : r.lvl === I ? 'Inter' : 'Adv';
+        const codeClass = isWin ? '' : ' lin-cmd';
+        const escaped = r.cmd.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        return `<tr>
+          <td><div class="cmd-cell"><code class="${codeClass}" onclick="copyCmd('${escaped}')" title="Click to copy">${r.cmd}</code></div></td>
+          <td><span class="lvl lvl-${lvlKey}">${lvlLabel}</span></td>
+          <td><div class="desc">${r.desc}</div></td>
+        </tr>`;
+      }).join('');
+
+      sectionsHtml += `<div class="section">
+        <div class="section-header">${section.cat} <span class="count-badge">${filtered.length} cmd${filtered.length !== 1 ? 's' : ''}</span></div>
+        <table><tbody>${rows}</tbody></table>
+      </div>`;
+    }
+
+    if (!hasAny) continue;
+    html += `<div class="os-block">
+      <div class="os-header ${cls}">${icon} ${isWin ? 'Windows' : 'Linux'}</div>
+      <div class="os-body ${cls}">${sectionsHtml}</div>
+    </div>`;
+  }
+
+  if (!html) {
+    html = '<div class="no-results">No commands match your filters. Try adjusting the search or level filters.</div>';
+  }
+
+  main.innerHTML = html;
+  document.getElementById('total-count').textContent = totalVisible;
+}
+
+function copyCmd(cmd) {
+  navigator.clipboard.writeText(cmd).catch(() => {});
+  const toast = document.getElementById('toast');
+  toast.textContent = '✓ Copied: ' + cmd;
+  toast.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => toast.classList.remove('show'), 1800);
+}
+
+// init level buttons
+document.querySelectorAll('.ftag[data-l]').forEach(el => {
+  el.classList.add('on-' + el.dataset.l);
+});
+
+renderMain();
+
+let darkMode=true;
+function toggleTheme(){
+ document.body.style.filter = darkMode ? "invert(1) hue-rotate(180deg)" : "";
+ darkMode=!darkMode;
+}
+function exportVisible(){
+ const txt=[...document.querySelectorAll('code')].map(x=>x.textContent).join('\n');
+ const blob=new Blob([txt],{type:'text/plain'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='visible-network-commands.txt';
+ a.click();
+}
+
+</script>
+</body>
+</html>
